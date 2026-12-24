@@ -8,8 +8,8 @@ resource: src/bus/axi4/axi4_DeMux.sv
 model: sysml://PoC::Bus_Axi4::axi4_DeMux
 provenance:
   upstream_path: github.com/VHDL/PoC
-  pinned_tag: v3.0.0
-  pinned_commit: b9040273
+  pinned_tag: v3.1.1
+  pinned_commit: d9558140
 ---
 # Purpose
 
@@ -23,7 +23,7 @@ See the [domain index](index.md).
 
 ## Parameters (summary)
 
-`PORTS`, `ADDR_W`, `DATA_W`, `USER_W`, `ID_W`, `BASE_ADDRESS[]`, `BASE_ADDRESS_MASK[]`, `PIPELINE_IN`, `PIPELINE_OUT[]`, outstanding counts
+`PORTS`, `ADDR_W`, `DATA_W`, `USER_W`, `ID_W`, `MASK_ADDRESS`, `BASE_ADDRESS[]`, `BASE_ADDRESS_MASK[]`, `PIPELINE_IN`, `PIPELINE_OUT[]`, outstanding counts
 
 ## Ports (summary)
 
@@ -33,7 +33,7 @@ Full declarations: `src/bus/axi4/axi4_DeMux.sv`. Naming rules: [`CONVENTIONS.md`
 
 # Behaviour
 
-Single `Clock`/`Reset`. Write and read paths decode `AWAddr`/`ARAddr` against `BASE_ADDRESS[i]` with `BASE_ADDRESS_MASK[i]` (compare after masking don't-care bits). Overlapping hits select the **lowest** port index (`demux_lssb`). Unmapped addresses return decode-error responses. Optional `PIPELINE_IN`/`PIPELINE_OUT` insert FIFO glue. Write FSM supports AW-before-W and W-before-AW with at most one outstanding OoO Put per transaction; B/R IDs remapped through OoO buffers.
+Single `Clock`/`Reset`. Write and read paths decode `AWAddr`/`ARAddr` against `BASE_ADDRESS[i]` with `BASE_ADDRESS_MASK[i]` (compare after masking don't-care bits). When `MASK_ADDRESS` is set (default `1'b1`), forwarded `AWAddr`/`ARAddr` are masked with `BASE_ADDRESS_MASK[i]`. Overlapping hits select the **lowest** port index (`demux_lssb`). Unmapped addresses return decode-error responses. Optional `PIPELINE_IN`/`PIPELINE_OUT` insert FIFO glue. Write FSM supports AW-before-W and W-before-AW; write OoO `Put` allocates strictly on the subordinate `AWValid & AWReady` handshake; B/R IDs remapped through OoO buffers.
 
 # Requirements
 

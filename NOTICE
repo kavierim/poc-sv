@@ -1,4 +1,4 @@
-Modified: 2026-09-27, Kari Vierimaa, Kempele, Finland.
+Modified: 2026-12-24, Kari Vierimaa, Kempele, Finland.
 Description: Translated from VHDL to SystemVerilog.
 
 This repository is a modification of Covered Source from the PoC-Library
@@ -8,8 +8,8 @@ names, and behaviour are kept where the language allows.
 
 Upstream:
   https://github.com/VHDL/PoC
-  tag v3.0.0
-  commit b9040273
+  tag v3.1.1
+  commit d9558140
 
 Author of this modification:
   Kari Vierimaa, Kempele, Finland

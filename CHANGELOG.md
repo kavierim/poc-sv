@@ -8,6 +8,22 @@ Ancillary repository file (not Covered Source). RTL is under Apache-2.0; see NOT
 
 Release notes for [poc-sv](https://github.com/kavierim/poc-sv). Version numbers track this port, not upstream VHDL/PoC.
 
+## [0.2.0] - 2026-12-24
+
+Sync with upstream [VHDL/PoC](https://github.com/VHDL/PoC) tag **v3.1.1** (`d9558140`, including `v3.1.0`).
+
+### Fixed
+
+- `axi4_DeMux`: added `MASK_ADDRESS` parameter (default `1'b1`) to mask forwarded `AWAddr`/`ARAddr` with `BASE_ADDRESS_MASK[i]`, and moved write OoO slot allocation (`Put_wr`) onto the `AWValid & AWReady` handshake.
+- `axi4lite_DeMux`: passes `MASK_ADDRESS = 1'b0` to `axi4_DeMux`.
+- `poc_axi4stream`: fixed inverted `enable_transaction_m2s` and `enable_transaction_s2m` (`& ~enable_transaction` → `& enable_transaction`).
+- `poc_arith`: fixed five LFSR tap typos from XAPP052 (`33: 2→20`, `49: 4→40`, `57: 5→50`, `79: 7→70`, `102: {101,36,35}→{101,26,25}`).
+
+### Changed
+
+- Updated upstream pin references to **v3.1.1** (`d9558140`) and bumped package version to `0.2.0` in `Bender.yml` and `poc.core`.
+- `axi4_DeMux_tb`: asserts masked `Out_M2S[0].ARAddr`.
+
 ## [0.1.8-docs] - 2026-09-30
 
 Module documentation (Purpose / Behaviour / `REQ-<module>-NNN`), domain indexes, and README/docs polish for new readers (repo-relative run instructions; no machine paths). No RTL/TB changes.

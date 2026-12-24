@@ -22,6 +22,7 @@ package PoC_Bus_Axi4_axi4_DeMux {
         attribute DATA_W : Integer = 32;
         attribute USER_W : Integer = 1;
         attribute ID_W : Integer = 1;
+        attribute MASK_ADDRESS : Boolean = true;
         attribute PIPELINE_IN : Integer = 0;
         attribute NUM_OUTSTANDING_READS : Integer = 0;
         attribute NUM_OUTSTANDING_WRITES : Integer = 0;

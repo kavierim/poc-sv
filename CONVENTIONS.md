@@ -6,7 +6,7 @@ Ancillary repository file (not Covered Source). RTL is under Apache-2.0; see NOT
 
 # PoC_sv conventions
 
-Translation and coding contract for this SystemVerilog port. Upstream pin: [VHDL/PoC](https://github.com/VHDL/PoC) tag **v3.0.0**, commit `b9040273`.
+Translation and coding contract for this SystemVerilog port. Upstream pin: [VHDL/PoC](https://github.com/VHDL/PoC) tag **v3.1.1**, commit `d9558140`.
 
 ## Scope of this port
 
@@ -91,7 +91,7 @@ When upstream VHDL is correct but Verilator elaboration differs, document the wo
 | `axi4stream_FIFO_CDC` | `Read_proc` drives `Out_M2S` fields | Per-field drive in read comb, not whole-struct assign from an internal record. |
 | `axi4stream_FIFO_TempGot` / `axi4stream_FIFO_TempPut` | `started <= ffrs(...)` on rising edge of `Clock` | Omitted: signal is assigned in VHDL but never read (no functional effect). |
 
-Compare every fix to `PoC/src/` at tag v3.0.0 before merging.
+Compare every fix to `PoC/src/` at tag v3.1.1 before merging.
 
 ## Verification
 
@@ -103,8 +103,8 @@ Compare every fix to `PoC/src/` at tag v3.0.0 before merging.
 | Item | Value |
 | --- | --- |
 | Repository | https://github.com/VHDL/PoC |
-| Tag | v3.0.0 |
-| Commit | b9040273 |
+| Tag | v3.1.1 |
+| Commit | d9558140 |
 
 | VHDL (PoC v3.0.0) | SystemVerilog (frozen) |
 | --- | --- |

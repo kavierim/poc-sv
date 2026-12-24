@@ -30,6 +30,6 @@ Python models live under [`model/`](model/) (`poc_model/`, shared `kernel/`). Se
 
 ## Upstream
 
-VHDL reference: tag **v3.0.0**, commit `b9040273` on [VHDL/PoC](https://github.com/VHDL/PoC).
+VHDL reference: tag **v3.1.1**, commit `d9558140` on [VHDL/PoC](https://github.com/VHDL/PoC).
 
 Do not add vendor (Xilinx/Altera) primitives, OSVVM test harnesses, `ucf/`, or PoC `tools/` Python infrastructure to this port.

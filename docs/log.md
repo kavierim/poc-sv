@@ -2,6 +2,16 @@
 
 Internal chronology for maintainers. New readers should use the [README](../README.md) and [docs/index.md](index.md) instead.
 
+## 2026-12-24
+
+- Synced with upstream VHDL/PoC tag **v3.1.1** (`d9558140`):
+  - `axi4_DeMux`: added `MASK_ADDRESS` (default `1'b1`, masks forwarded `AWAddr`/`ARAddr` with `BASE_ADDRESS_MASK[i]`), moved write OoO `Put_wr` allocation to the subordinate `AWValid & AWReady` handshake; `axi4_DeMux_tb` checks masked `ARAddr`.
+  - `axi4lite_DeMux`: passes `.MASK_ADDRESS(1'b0)`.
+  - `poc_axi4stream`: fixed inverted `enable_transaction_m2s` / `enable_transaction_s2m` (`& ~enable_transaction` → `& enable_transaction`).
+  - `poc_arith`: fixed five XAPP052 LFSR tap typos (`33`, `49`, `57`, `79`, `102`).
+  - Verified `sync_Bits` already lacked the duplicate assignment removed upstream; `bus/stream` (`axi4stream_To_Stream`, `stream_To_AXI4Stream`) and `axi4lite_GitVersionRegister` remain listed as untranslated.
+- Bumped package version to `0.2.0` in `tools/gen_packaging.py`, `Bender.yml`, `poc.core`, and `README.md`.
+
 ## 2026-09-30
 
 - README: rewrite for public search visibility (keyword lead, semantic H2s, Verilator / Yosys ASIC / `uv` quickstart snippets); badges and `arith_TRNG` SKIP kept.

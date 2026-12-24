@@ -2,9 +2,9 @@
 // SPDX-FileCopyrightText: 2026 Kari Vierimaa, Kempele, Finland
 // SPDX-License-Identifier: Apache-2.0
 //
-// Modified: 2026-09-27, Kari Vierimaa, Kempele, Finland.
+// Modified: 2026-12-24, Kari Vierimaa, Kempele, Finland.
 // Translated from VHDL to SystemVerilog.
-// Upstream: https://github.com/VHDL/PoC tag v3.0.0 commit b9040273
+// Upstream: https://github.com/VHDL/PoC tag v3.1.1 commit d9558140
 // VHDL: PoC/src/bus/axi4lite/axi4lite_DeMux.vhdl
 
 `timescale 1ns/1ps
@@ -52,6 +52,7 @@ module axi4lite_DeMux #(
     .PORTS                   (NUM_PORTS),
     .BASE_ADDRESS            (BASE_ADDRESS),
     .BASE_ADDRESS_MASK       (BASE_ADDRESS_MASK),
+    .MASK_ADDRESS            (1'b0),
     .PIPELINE_IN             (PIPELINE_IN),
     .PIPELINE_OUT            (PIPELINE_OUT),
     .ADDR_W                  (ADDR_W),

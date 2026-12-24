@@ -3,9 +3,9 @@
 // SPDX-FileCopyrightText: 2026 Kari Vierimaa, Kempele, Finland
 // SPDX-License-Identifier: Apache-2.0
 //
-// Modified: 2026-09-27, Kari Vierimaa, Kempele, Finland.
+// Modified: 2026-12-24, Kari Vierimaa, Kempele, Finland.
 // Translated from VHDL to SystemVerilog.
-// Upstream: https://github.com/VHDL/PoC tag v3.0.0 commit b9040273
+// Upstream: https://github.com/VHDL/PoC tag v3.1.1 commit d9558140
 
 `timescale 1ns/1ps
 
@@ -71,7 +71,7 @@ package poc_arith;
       30: taps = '{6, 4, 1, 0, 0};
       31: taps = '{28, 0, 0, 0, 0};
       32: taps = '{22, 2, 1, 0, 0};
-      33: taps = '{2, 0, 0, 0, 0};
+      33: taps = '{20, 0, 0, 0, 0};
       34: taps = '{27, 2, 1, 0, 0};
       35: taps = '{33, 0, 0, 0, 0};
       36: taps = '{25, 0, 0, 0, 0};
@@ -87,7 +87,7 @@ package poc_arith;
       46: taps = '{45, 26, 25, 0, 0};
       47: taps = '{42, 0, 0, 0, 0};
       48: taps = '{47, 21, 20, 0, 0};
-      49: taps = '{4, 0, 0, 0, 0};
+      49: taps = '{40, 0, 0, 0, 0};
       50: taps = '{49, 24, 23, 0, 0};
       51: taps = '{50, 36, 35, 0, 0};
       52: taps = '{49, 0, 0, 0, 0};
@@ -95,7 +95,7 @@ package poc_arith;
       54: taps = '{53, 18, 17, 0, 0};
       55: taps = '{31, 0, 0, 0, 0};
       56: taps = '{55, 35, 34, 0, 0};
-      57: taps = '{5, 0, 0, 0, 0};
+      57: taps = '{50, 0, 0, 0, 0};
       58: taps = '{39, 0, 0, 0, 0};
       59: taps = '{58, 38, 37, 0, 0};
       60: taps = '{59, 0, 0, 0, 0};
@@ -117,7 +117,7 @@ package poc_arith;
       76: taps = '{75, 41, 40, 0, 0};
       77: taps = '{76, 47, 46, 0, 0};
       78: taps = '{77, 59, 58, 0, 0};
-      79: taps = '{7, 0, 0, 0, 0};
+      79: taps = '{70, 0, 0, 0, 0};
       80: taps = '{79, 43, 42, 0, 0};
       81: taps = '{77, 0, 0, 0, 0};
       82: taps = '{79, 47, 44, 0, 0};
@@ -140,7 +140,7 @@ package poc_arith;
       99: taps = '{97, 54, 52, 0, 0};
       100: taps = '{63, 0, 0, 0, 0};
       101: taps = '{100, 95, 94, 0, 0};
-      102: taps = '{101, 36, 35, 0, 0};
+      102: taps = '{101, 26, 25, 0, 0};  // fix error from XAPP052
       103: taps = '{94, 0, 0, 0, 0};
       104: taps = '{103, 94, 93, 0, 0};
       105: taps = '{89, 0, 0, 0, 0};

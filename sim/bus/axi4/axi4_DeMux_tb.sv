@@ -202,6 +202,8 @@ module axi4_DeMux_tb;
     fork
       begin
         wait (Out_M2S[0].ARValid);
+        if (Out_M2S[0].ARAddr != 32'h0000_0500)
+          $fatal(1, "axi4_DeMux_tb: port0 ARAddr %h expected masked 00000500", Out_M2S[0].ARAddr);
         if (Out_M2S[0].ARCache != 4'b1010)
           $fatal(1, "axi4_DeMux_tb: port0 ARCache %b", Out_M2S[0].ARCache);
         if (Out_M2S[0].ARProt != 3'b101)

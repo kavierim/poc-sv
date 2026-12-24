@@ -2,9 +2,9 @@
 // SPDX-FileCopyrightText: 2026 Kari Vierimaa, Kempele, Finland
 // SPDX-License-Identifier: Apache-2.0
 //
-// Modified: 2026-09-27, Kari Vierimaa, Kempele, Finland.
+// Modified: 2026-12-24, Kari Vierimaa, Kempele, Finland.
 // Translated from VHDL to SystemVerilog.
-// Upstream: https://github.com/VHDL/PoC tag v3.0.0 commit b9040273
+// Upstream: https://github.com/VHDL/PoC tag v3.1.1 commit d9558140
 
 `timescale 1ns/1ps
 
@@ -17,6 +17,7 @@ module axi4_DeMux #(
   parameter int DATA_W             = 32,
   parameter int USER_W             = 1,
   parameter int ID_W               = 1,
+  parameter bit MASK_ADDRESS       = 1'b1,
   parameter int PIPELINE_IN        = 0,
   parameter int NUM_OUTSTANDING_READS  = 0,
   parameter int NUM_OUTSTANDING_WRITES = 0,
@@ -167,6 +168,8 @@ module axi4_DeMux #(
          (unsigned'(BASE_ADDRESS[wi]) & ~unsigned'(BASE_ADDRESS_MASK[wi])));
 
     assign DataIn_wr = In_M2S_write.AWID;
+    // Allocate the OoO index on the AW handshake (matches PoC v3.1.1).
+    assign Put_wr[wi] = Out_M2S_write[wi].AWValid & Out_S2M_write[wi].AWReady;
     assign Got_wr[wi] = Out_S2M_write[wi].BValid & WMux_In_S2M[wi].Ready;
 
     assign WMux_In[wi].Valid = Out_S2M_write[wi].BValid;
@@ -229,10 +232,11 @@ module axi4_DeMux #(
       Out_M2S_write[i].AWValid = 1'b0;
       Out_M2S_write[i].WValid  = 1'b0;
       Out_M2S_write[i].AWID    = logic'(unsigned'(IndexOut_wr[i]));
+      if (MASK_ADDRESS)
+        Out_M2S_write[i].AWAddr = wr_template.AWAddr & BASE_ADDRESS_MASK[i];
     end
 
     Response_fifo_wr_put = 1'b0;
-    Put_wr               = '0;
 
     case (wState)
       ST_Idle: begin
@@ -248,7 +252,6 @@ module axi4_DeMux #(
             In_S2M_write.WReady  = Out_S2M_write[sel].WReady;
             Out_M2S_write[sel].AWValid = In_M2S_write.AWValid;
             Out_M2S_write[sel].WValid  = In_M2S_write.WValid;
-            Put_wr[sel]                = 1'b1;
             if (Out_S2M_write[sel].AWReady & In_M2S_write.WValid & In_M2S_write.WLast &
                 Out_S2M_write[sel].WReady) begin
             end else if (Out_S2M_write[sel].AWReady)
@@ -376,7 +379,9 @@ module axi4_DeMux #(
 
     assign Out_M2S_read[ri].ARID    = logic'(unsigned'(IndexOut_rd));
     assign Out_M2S_read[ri].ARValid = DeMux_Out_M2S[ri].Valid & ~Full_rd;
-    assign Out_M2S_read[ri].ARAddr  = DeMux_Out_M2S[ri].Data[0+:ADDR_W];
+    assign Out_M2S_read[ri].ARAddr  = MASK_ADDRESS
+        ? (DeMux_Out_M2S[ri].Data[0+:ADDR_W] & BASE_ADDRESS_MASK[ri])
+        : DeMux_Out_M2S[ri].Data[0+:ADDR_W];
     assign Out_M2S_read[ri].ARLen   = DeMux_Out_M2S[ri].Data[FWD_AR_LEN_LO+:8];
     assign Out_M2S_read[ri].ARSize  = DeMux_Out_M2S[ri].Data[FWD_AR_SIZE_LO+:3];
     assign Out_M2S_read[ri].ARBurst = DeMux_Out_M2S[ri].Data[FWD_AR_BURST_LO+:2];

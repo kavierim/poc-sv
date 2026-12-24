@@ -2,9 +2,9 @@
 // SPDX-FileCopyrightText: 2026 Kari Vierimaa, Kempele, Finland
 // SPDX-License-Identifier: Apache-2.0
 //
-// Modified: 2026-09-27, Kari Vierimaa, Kempele, Finland.
+// Modified: 2026-12-24, Kari Vierimaa, Kempele, Finland.
 // Translated from VHDL to SystemVerilog.
-// Upstream: https://github.com/VHDL/PoC tag v3.0.0 commit b9040273
+// Upstream: https://github.com/VHDL/PoC tag v3.1.1 commit d9558140
 // VHDL: PoC/src/bus/axi4stream/axi4stream.pkg.vhdl
 
 `timescale 1ns/1ps
@@ -92,14 +92,14 @@ package poc_axi4stream;
     static function automatic m2s_t enable_transaction_m2s(input logic enable_transaction, input m2s_t in_m2s);
       m2s_t temp;
       temp       = in_m2s;
-      temp.Valid = in_m2s.Valid & ~enable_transaction;
+      temp.Valid = in_m2s.Valid & enable_transaction;
       return temp;
     endfunction
 
     static function automatic s2m_t enable_transaction_s2m(input logic enable_transaction, input s2m_t in_s2m);
       s2m_t temp;
       temp       = in_s2m;
-      temp.Ready = in_s2m.Ready & ~enable_transaction;
+      temp.Ready = in_s2m.Ready & enable_transaction;
       return temp;
     endfunction
 

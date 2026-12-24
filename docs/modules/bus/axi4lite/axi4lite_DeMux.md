@@ -8,8 +8,8 @@ resource: src/bus/axi4lite/axi4lite_DeMux.sv
 model: sysml://PoC::Bus_Axi4Lite::axi4lite_DeMux
 provenance:
   upstream_path: github.com/VHDL/PoC
-  pinned_tag: v3.0.0
-  pinned_commit: b9040273
+  pinned_tag: v3.1.1
+  pinned_commit: d9558140
 ---
 # Purpose
 
@@ -33,7 +33,7 @@ Full declarations: `src/bus/axi4lite/axi4lite_DeMux.sv`. Naming rules: [`CONVENT
 
 # Behaviour
 
-Converts Lite buses to AXI4 full, instantiates `axi4_DeMux` with outstanding=1, converts back. Same base/mask / lowest-port / DECERR semantics as full DeMux.
+Converts Lite buses to AXI4 full, instantiates `axi4_DeMux` with `MASK_ADDRESS = 1'b0` and outstanding=1, converts back. Same base/mask / lowest-port / DECERR semantics as full DeMux.
 
 # Requirements
 

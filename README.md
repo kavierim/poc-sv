@@ -9,9 +9,9 @@ Ancillary repository file (not Covered Source). RTL is under Apache-2.0; see NOT
 [![Verilator](https://github.com/kavierim/poc-sv/actions/workflows/verilator.yml/badge.svg)](https://github.com/kavierim/poc-sv/actions/workflows/verilator.yml)
 [![ASIC synth](https://github.com/kavierim/poc-sv/actions/workflows/asic-synth.yml/badge.svg)](https://github.com/kavierim/poc-sv/actions/workflows/asic-synth.yml)
 
-`poc-sv` is an unofficial [SystemVerilog](https://en.wikipedia.org/wiki/SystemVerilog) port of the VHDL **[PoC-Library](https://github.com/VHDL/PoC)** (“Pile of Cores”) v3.0.0. It ships reusable **RTL** for **AXI4**, **AXI4-Lite**, and **AXI4-Stream**, plus FIFOs, synchronizers, on-chip memory, and arithmetic blocks. Regression uses **[Verilator](https://www.veripool.org/verilator/) 5**; CI also runs **Yosys ASIC synthesis** (`read_slang` + generic `synth`).
+`poc-sv` is an unofficial [SystemVerilog](https://en.wikipedia.org/wiki/SystemVerilog) port of the VHDL **[PoC-Library](https://github.com/VHDL/PoC)** (“Pile of Cores”) v3.1.1. It ships reusable **RTL** for **AXI4**, **AXI4-Lite**, and **AXI4-Stream**, plus FIFOs, synchronizers, on-chip memory, and arithmetic blocks. Regression uses **[Verilator](https://www.veripool.org/verilator/) 5**; CI also runs **Yosys ASIC synthesis** (`read_slang` + generic `synth`).
 
-Pinned to upstream tag [**v3.0.0**](https://github.com/VHDL/PoC/releases/tag/v3.0.0) (commit [`b9040273`](https://github.com/VHDL/PoC/commit/b9040273)). Apache-2.0. Not endorsed by OSVG or the upstream PoC maintainers.
+Pinned to upstream tag [**v3.1.1**](https://github.com/VHDL/PoC/releases/tag/v3.1.1) (commit [`d9558140`](https://github.com/VHDL/PoC/commit/d9558140)). Apache-2.0. Not endorsed by OSVG or the upstream PoC maintainers.
 
 ## Overview
 
