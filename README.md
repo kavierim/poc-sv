@@ -107,20 +107,20 @@ uv run pytest
 
 ## Benchmarks (Lattice ECP5 PPA)
 
-Timing-driven synthesis and place-and-route via Yosys 0.69 (`read_slang` + `synth_ecp5`) and `nextpnr-ecp5` targeting **`LFE5U-85F-6BG756C`** (`--freq 100`). Reproduce with `python3 tools/ppa_report.py` (see [`docs/playbooks/ppa.md`](docs/playbooks/ppa.md)).
+Out-of-context (OOC) synthesis and timing-driven place-and-route via Yosys 0.69 (`read_slang` + `synth_ecp5`) and `nextpnr-ecp5` targeting **`LFE5U-85F-6BG756C`** (`--freq 100`). Each DUT is wrapped in registered input/output shift/capture flip-flops (`in_sr -> DUT -> out_q -> ^obs_o`) so `Core Fmax` reflects routed FF-to-FF paths rather than unconstrained package-spanning I/O routing. Reproduce with `python3 tools/ppa_report.py` (see [`docs/playbooks/ppa.md`](docs/playbooks/ppa.md)).
 
-| Module | Config | LUT4 | FF | EBR (DP16KD) | Fmax (MHz) |
+| Module | Config | LUT4 | FF | EBR (DP16KD) | Core Fmax (MHz) |
 | --- | --- | ---: | ---: | ---: | ---: |
-| `sync_Reset` | SYNC_DEPTH=2 | 0 | 3 | 0 | 995.0 |
-| `bus_Arbiter` | RR, PORTS=4 | 37 | 4 | 0 | 262.7 |
-| `fifo_Stage` | STAGES=1, 8b | 11 | 18 | 0 | 308.6 |
-| `fifo_cc_got` | defaults (8b) | 25 | 14 | 0 | 279.5 |
-| `axi4stream_FIFO` | defaults (32b) | 62 | 21 | 0 | 187.4 |
-| `axi4stream_Mux` | PORTS=2, 32b | 63 | 3 | 0 | 300.3 |
-| `axi4lite_Register` | defaults (32b) | 81 | 134 | 0 | 67.0 |
-| `axi4_DeMux` | PORTS=2, 32b | 254 | 53 | 0 | n/a (I/O) |
+| `sync_Reset` | SYNC_DEPTH=2 | 0 | 3 | 0 | 629.3 |
+| `bus_Arbiter` | RR, PORTS=4 | 37 | 4 | 0 | 220.0 |
+| `fifo_Stage` | STAGES=1, 8b | 11 | 18 | 0 | 454.3 |
+| `fifo_cc_got` | defaults (8b) | 25 | 14 | 0 | 286.6 |
+| `axi4stream_FIFO` | defaults (32b) | 62 | 21 | 0 | 213.4 |
+| `axi4stream_Mux` | PORTS=2, 32b | 63 | 3 | 0 | 298.5 |
+| `axi4lite_Register` | defaults (32b) | 81 | 134 | 0 | 150.8 |
+| `axi4_DeMux` | PORTS=2, 32b | 254 | 53 | 0 | 132.1 |
 
-*`LUT4` counts Yosys `LUT4` cells (carry `CCU2C` cells excluded); `Fmax` is the minimum routed clock frequency reported by `nextpnr-ecp5`. `axi4_DeMux` exposes 647 I/O signals (exceeding the 365 I/O pins of `CABGA756`), so only synthesis counts are reported.*
+*`LUT4` / `FF` / `EBR` are pure DUT counts before wrapping (`LUT4` excludes carry `CCU2C` cells). `Core Fmax` is the minimum routed clock frequency reported by `nextpnr-ecp5` (the `629.3 MHz` ceiling on `sync_Reset` is the ECP5 wrapper shift-register FF-to-FF limit). Wrapping also lets wide-port modules like `axi4_DeMux` (647 I/O signals) route cleanly.*
 
 ## Formal verification (SymbiYosys)
 
