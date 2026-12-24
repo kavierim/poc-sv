@@ -4,6 +4,8 @@ Internal chronology for maintainers. New readers should use the [README](../READ
 
 ## 2026-12-24
 
+- Added SymbiYosys (`sby` + `smtbmc yices`) formal proofs (`fv/sync/sync_Reset.sby`, `fv/fifo/fifo_Stage.sby`, `fv/bus/bus_Arbiter.sby`, **3/3 PASS** k-induction `prove` + `cover`), runner `tools/run_formal.sh`, CI `.github/workflows/formal.yml`, and playbook `docs/playbooks/formal.md`.
+- Added Lattice ECP5 PPA benchmark `tools/ppa_report.py` (`LFE5U-85F-6BG756C`, Yosys 0.69 `synth_ecp5` + `nextpnr-ecp5`), playbook `docs/playbooks/ppa.md`, and README PPA/formal tables + badge.
 - Synced with upstream VHDL/PoC tag **v3.1.1** (`d9558140`):
   - `axi4_DeMux`: added `MASK_ADDRESS` (default `1'b1`, masks forwarded `AWAddr`/`ARAddr` with `BASE_ADDRESS_MASK[i]`), moved write OoO `Put_wr` allocation to the subordinate `AWValid & AWReady` handshake; `axi4_DeMux_tb` checks masked `ARAddr`.
   - `axi4lite_DeMux`: passes `.MASK_ADDRESS(1'b0)`.

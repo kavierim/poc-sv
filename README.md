@@ -8,6 +8,7 @@ Ancillary repository file (not Covered Source). RTL is under Apache-2.0; see NOT
 
 [![Verilator](https://github.com/kavierim/poc-sv/actions/workflows/verilator.yml/badge.svg)](https://github.com/kavierim/poc-sv/actions/workflows/verilator.yml)
 [![ASIC synth](https://github.com/kavierim/poc-sv/actions/workflows/asic-synth.yml/badge.svg)](https://github.com/kavierim/poc-sv/actions/workflows/asic-synth.yml)
+[![Formal (SBY)](https://github.com/kavierim/poc-sv/actions/workflows/formal.yml/badge.svg)](https://github.com/kavierim/poc-sv/actions/workflows/formal.yml)
 
 `poc-sv` is an unofficial [SystemVerilog](https://en.wikipedia.org/wiki/SystemVerilog) port of the VHDL **[PoC-Library](https://github.com/VHDL/PoC)** (“Pile of Cores”) v3.1.1. It ships reusable **RTL** for **AXI4**, **AXI4-Lite**, and **AXI4-Stream**, plus FIFOs, synchronizers, on-chip memory, and arithmetic blocks. Regression uses **[Verilator](https://www.veripool.org/verilator/) 5**; CI also runs **Yosys ASIC synthesis** (`read_slang` + generic `synth`).
 
@@ -104,6 +105,40 @@ cd model
 uv run pytest
 ```
 
+## Benchmarks (Lattice ECP5 PPA)
+
+Timing-driven synthesis and place-and-route via Yosys 0.69 (`read_slang` + `synth_ecp5`) and `nextpnr-ecp5` targeting **`LFE5U-85F-6BG756C`** (`--freq 100`). Reproduce with `python3 tools/ppa_report.py` (see [`docs/playbooks/ppa.md`](docs/playbooks/ppa.md)).
+
+| Module | Config | LUT4 | FF | EBR (DP16KD) | Fmax (MHz) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `sync_Reset` | SYNC_DEPTH=2 | 0 | 3 | 0 | 995.0 |
+| `bus_Arbiter` | RR, PORTS=4 | 37 | 4 | 0 | 262.7 |
+| `fifo_Stage` | STAGES=1, 8b | 11 | 18 | 0 | 308.6 |
+| `fifo_cc_got` | defaults (8b) | 25 | 14 | 0 | 279.5 |
+| `axi4stream_FIFO` | defaults (32b) | 62 | 21 | 0 | 187.4 |
+| `axi4stream_Mux` | PORTS=2, 32b | 63 | 3 | 0 | 300.3 |
+| `axi4lite_Register` | defaults (32b) | 81 | 134 | 0 | 67.0 |
+| `axi4_DeMux` | PORTS=2, 32b | 254 | 53 | 0 | n/a (I/O) |
+
+*`LUT4` counts Yosys `LUT4` cells (carry `CCU2C` cells excluded); `Fmax` is the minimum routed clock frequency reported by `nextpnr-ecp5`. `axi4_DeMux` exposes 647 I/O signals (exceeding the 365 I/O pins of `CABGA756`), so only synthesis counts are reported.*
+
+## Formal verification (SymbiYosys)
+
+Run unbounded **k-induction (`prove`)** and **reachability (`cover`)** proofs with SymbiYosys (`sby` + `smtbmc yices`, `read_slang` frontend):
+
+```sh
+source "$HOME/oss-cad-suite/environment"
+bash tools/run_formal.sh
+```
+
+| Proof | Key properties proved (`prove` + `cover`) | Status |
+| --- | --- | --- |
+| `fv/sync/sync_Reset.sby` | Async assert drives output high; synchronous release after `SYNC_DEPTH` cycles | PASS |
+| `fv/fifo/fifo_Stage.sby` | Valid/DataOut held under backpressure; exact 2-slot queue ordering & occupancy | PASS |
+| `fv/bus/bus_Arbiter.sby` | `$onehot0` mutual exclusion; no spurious grant; `GrantIndex` matches active request | PASS |
+
+CI runs the same script in [`.github/workflows/formal.yml`](.github/workflows/formal.yml). Details: [`docs/playbooks/formal.md`](docs/playbooks/formal.md).
+
 ## Usage / example
 
 **Full Verilator regression** (repository root):
@@ -136,6 +171,7 @@ Wire RTL via the file lists in `poc.f`, `Bender.yml`, or `poc.core`. Module port
 | --- | --- |
 | [`.github/workflows/verilator.yml`](.github/workflows/verilator.yml) | Full Verilator suite (`verilator/run_all.sh`, 28 testbenches) |
 | [`.github/workflows/asic-synth.yml`](.github/workflows/asic-synth.yml) | Yosys ASIC smoke via [`tools/synth_asic.py`](tools/synth_asic.py) |
+| [`.github/workflows/formal.yml`](.github/workflows/formal.yml) | SymbiYosys (`sby`) formal proofs via [`tools/run_formal.sh`](tools/run_formal.sh) |
 
 ## Documentation
 
@@ -152,7 +188,7 @@ Wire RTL via the file lists in `poc.f`, `Bender.yml`, or `poc.core`. Module port
 Regression is the Verilator suite plus the ASIC synth smoke in CI. Known limits:
 
 - Not translated yet: AXI4-Lite UART / GitVersion / HighResolutionClock; `bus/stream`; `bus/drp`.
-- `fv/` has assertion scaffolding only — no formal runner.
+- `fv/` has SymbiYosys formal proofs (`sync_Reset`, `fifo_Stage`, `bus_Arbiter`) run via `tools/run_formal.sh` and CI.
 - Full-library `verilator --lint-only -f verilator/poc.f` can hit a known Verilator ICE on `fifo_ic_got`; dedicated `fifo_ic_got_tb` builds and passes (see [`CONVENTIONS.md`](CONVENTIONS.md)).
 - ASIC smoke skips `arith_TRNG` (combinational-loop TRNG); memories may map to flops — see [`asic-synth.md`](docs/playbooks/asic-synth.md).
 
@@ -173,5 +209,7 @@ Apache License 2.0 for Covered Source (`src/`, `sim/`, `fv/`). See [`LICENSES/Ap
 | `model/` | Behavioral Python models (`poc_model/`) and shared kernel — see [model playbook](docs/playbooks/model.md) |
 | `tools/check_sysml_ssot.py` | Checks SysML parts, stubs, and RTL ports |
 | `tools/synth_asic.py` | Yosys ASIC smoke (`read_slang` + generic `synth`) |
+| `tools/ppa_report.py` | Lattice ECP5 LUT4 / FF / EBR / Fmax benchmark |
+| `tools/run_formal.sh` | SymbiYosys (`sby`) formal proofs (`fv/**/*.sby`) |
 | `verilator/run_all.sh` | Full regression |
 | `poc.f`, `Bender.yml`, `poc.core` | Integration manifests |

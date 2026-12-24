@@ -3,6 +3,7 @@
 # Ancillary repository file (not Covered Source). RTL is under Apache-2.0; see NOTICE.
 
 obj_dir/
+build/
 obj_dir_log_*.txt
 *.vcd
 *.fst
