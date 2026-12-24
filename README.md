@@ -17,6 +17,25 @@ Pinned to upstream tag [**v3.1.1**](https://github.com/VHDL/PoC/releases/tag/v3.
 
 PoC is a large VHDL IP catalog. This repository ports a working subset to SystemVerilog so SoC and FPGA projects can instantiate the same interconnect and glue blocks without a VHDL toolchain. Each translated entity has Purpose, Behaviour, and `REQ-*` IDs under [`docs/modules/`](docs/modules/index.md). Known gaps (untranslated UART / `bus/stream` / `bus/drp`, formal scaffolding only) are listed under [Status](#status).
 
+```mermaid
+flowchart LR
+  subgraph Interconnect["AXI4 / AXI4-Lite / AXI4-Stream RTL (src/)"]
+    MGR["AXI4 Manager"] --> MUX["axi4_Mux"]
+    MUX --> DEMUX["axi4_DeMux (MASK_ADDRESS)"]
+    DEMUX --> FIFO["axi4_FIFO / axi4_FIFO_CDC"]
+    DEMUX --> CONV["axi4_AXI4Lite_Converter"]
+    CONV --> LITE["axi4lite_Register / axi4lite_OCRAM_Adapter"]
+    STRM["axi4stream_Mux"] --> SFIFO["axi4stream_FIFO / CDC"] --> SDEMUX["axi4stream_DeMux"]
+  end
+  subgraph Checks["Verification & Packaging"]
+    V["Verilator 5 (28 TBs)"]
+    Y["Yosys read_slang (65 pass, 1 skip)"]
+    M["Python model/ (pytest)"]
+    P["poc.f / Bender.yml / poc.core"]
+  end
+  Interconnect --> Checks
+```
+
 ## Key features
 
 - **Buses** under `src/bus/`: AXI4, AXI4-Lite, and AXI4-Stream (mux/demux, FIFOs including CDC, register file, OCRAM adapter, stream stage and termination) and a shared arbiter
@@ -41,6 +60,27 @@ ASIC smoke is a generic synthesis check, not a Liberty or SRAM macro signoff; on
 ## Quickstart / installation
 
 Needs Verilator 5 and GNU `timeout(1)`. On Windows, use WSL or another Linux environment.
+
+Try a single block in seconds (`axi4stream_FIFO`):
+
+```sh
+verilator --timing --binary --assert \
+  -Wno-DECLFILENAME -Wno-MULTITOP -Wno-UNOPTFLAT \
+  -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-PINMISSING -Wno-ASCRANGE -Wno-ZERODLY \
+  --top axi4stream_FIFO_tb -Mdir obj_dir/axi4stream_FIFO_tb \
+  +incdir+src +incdir+src/bus -f verilator/files/sim_bus_axi4stream.f \
+  sim/bus/axi4stream/axi4stream_FIFO_tb.sv
+./obj_dir/axi4stream_FIFO_tb/Vaxi4stream_FIFO_tb
+```
+
+Expected output:
+
+```text
+axi4stream_FIFO_tb: PASS
+- sim/bus/axi4stream/axi4stream_FIFO_tb.sv:94: Verilog $finish
+```
+
+Run the full regression across all 28 `sim/**/*_tb.sv` testbenches from the repository root:
 
 ```sh
 # from the repository root
