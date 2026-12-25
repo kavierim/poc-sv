@@ -27,6 +27,7 @@ theme:
         icon: material/brightness-4
         name: Switch to light mode
   features:
+    - navigation.indexes
     - navigation.sections
     - navigation.top
     - content.code.copy
@@ -51,10 +52,112 @@ markdown_extensions:
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
 
+nav:
+  - Home: index.md
+  - Playbooks:
+      - playbooks/index.md
+      - Getting started: playbooks/getting-started.md
+      - Verification: playbooks/verification.md
+      - ASIC synthesis smoke: playbooks/asic-synth.md
+      - ECP5 PPA benchmarks: playbooks/ppa.md
+      - Formal verification: playbooks/formal.md
+      - Stream interfaces: playbooks/stream-interfaces.md
+      - Behavioral models: playbooks/model.md
+      - SysML v2: playbooks/sysml.md
+  - Modules:
+      - modules/index.md
+      - AXI4:
+          - modules/bus/axi4/index.md
+          - axi4_AXI4Lite_Converter: modules/bus/axi4/axi4_AXI4Lite_Converter.md
+          - axi4_DeMux: modules/bus/axi4/axi4_DeMux.md
+          - axi4_FIFO: modules/bus/axi4/axi4_FIFO.md
+          - axi4_FIFO_CDC: modules/bus/axi4/axi4_FIFO_CDC.md
+          - axi4_Mux: modules/bus/axi4/axi4_Mux.md
+          - axi4_Sink: modules/bus/axi4/axi4_Sink.md
+          - axi4_Termination_Manager: modules/bus/axi4/axi4_Termination_Manager.md
+          - axi4_Termination_Subordinate: modules/bus/axi4/axi4_Termination_Subordinate.md
+      - AXI4-Lite:
+          - modules/bus/axi4lite/index.md
+          - axi4lite_DeMux: modules/bus/axi4lite/axi4lite_DeMux.md
+          - axi4lite_FIFO: modules/bus/axi4lite/axi4lite_FIFO.md
+          - axi4lite_FIFO_CDC: modules/bus/axi4lite/axi4lite_FIFO_CDC.md
+          - axi4lite_OCRAM_Adapter: modules/bus/axi4lite/axi4lite_OCRAM_Adapter.md
+          - axi4lite_Register: modules/bus/axi4lite/axi4lite_Register.md
+          - axi4lite_Termination_Manager: modules/bus/axi4lite/axi4lite_Termination_Manager.md
+          - axi4lite_Termination_Subordinate: modules/bus/axi4lite/axi4lite_Termination_Subordinate.md
+      - AXI4-Stream:
+          - modules/bus/axi4stream/index.md
+          - axi4stream_DeMux: modules/bus/axi4stream/axi4stream_DeMux.md
+          - axi4stream_FIFO: modules/bus/axi4stream/axi4stream_FIFO.md
+          - axi4stream_FIFO_CDC: modules/bus/axi4stream/axi4stream_FIFO_CDC.md
+          - axi4stream_FIFO_TempGot: modules/bus/axi4stream/axi4stream_FIFO_TempGot.md
+          - axi4stream_FIFO_TempPut: modules/bus/axi4stream/axi4stream_FIFO_TempPut.md
+          - axi4stream_Mux: modules/bus/axi4stream/axi4stream_Mux.md
+          - axi4stream_Pause: modules/bus/axi4stream/axi4stream_Pause.md
+          - axi4stream_Stage: modules/bus/axi4stream/axi4stream_Stage.md
+          - axi4stream_Termination_Receiver: modules/bus/axi4stream/axi4stream_Termination_Receiver.md
+          - axi4stream_Termination_Transmitter: modules/bus/axi4stream/axi4stream_Termination_Transmitter.md
+      - Bus shared:
+          - modules/bus/index.md
+          - bus_Arbiter: modules/bus/bus_Arbiter.md
+      - FIFO:
+          - modules/fifo/index.md
+          - fifo_Shift: modules/fifo/fifo_Shift.md
+          - fifo_Stage: modules/fifo/fifo_Stage.md
+          - fifo_cc_got: modules/fifo/fifo_cc_got.md
+          - fifo_cc_got_tempgot: modules/fifo/fifo_cc_got_tempgot.md
+          - fifo_cc_got_tempput: modules/fifo/fifo_cc_got_tempput.md
+          - fifo_ic_assembly: modules/fifo/fifo_ic_assembly.md
+          - fifo_ic_got: modules/fifo/fifo_ic_got.md
+      - Sync:
+          - modules/sync/index.md
+          - sync_Bits: modules/sync/sync_Bits.md
+          - sync_Command: modules/sync/sync_Command.md
+          - sync_Pulse: modules/sync/sync_Pulse.md
+          - sync_Reset: modules/sync/sync_Reset.md
+          - sync_Strobe: modules/sync/sync_Strobe.md
+          - sync_Vector: modules/sync/sync_Vector.md
+      - Arith:
+          - modules/arith/index.md
+          - arith_Adder_Wide: modules/arith/arith_Adder_Wide.md
+          - arith_CarryChain_inc: modules/arith/arith_CarryChain_inc.md
+          - arith_Convert_Binary2BCD: modules/arith/arith_Convert_Binary2BCD.md
+          - arith_Counter_BCD: modules/arith/arith_Counter_BCD.md
+          - arith_Counter_Free: modules/arith/arith_Counter_Free.md
+          - arith_Counter_Gray: modules/arith/arith_Counter_Gray.md
+          - arith_Counter_Ring: modules/arith/arith_Counter_Ring.md
+          - arith_Divider: modules/arith/arith_Divider.md
+          - arith_FirstOne: modules/arith/arith_FirstOne.md
+          - arith_PRNG: modules/arith/arith_PRNG.md
+          - arith_Prefix_And: modules/arith/arith_Prefix_And.md
+          - arith_Prefix_Or: modules/arith/arith_Prefix_Or.md
+          - arith_Same: modules/arith/arith_Same.md
+          - arith_Scaler: modules/arith/arith_Scaler.md
+          - arith_Shifter_Barrel: modules/arith/arith_Shifter_Barrel.md
+          - arith_SquareRoot: modules/arith/arith_SquareRoot.md
+          - arith_TRNG: modules/arith/arith_TRNG.md
+          - arith_cca: modules/arith/arith_cca.md
+      - OCRAM:
+          - modules/mem/ocram/index.md
+          - ocram_EnhancedSimpleDualPort: modules/mem/ocram/ocram_EnhancedSimpleDualPort.md
+          - ocram_SimpleDualPort: modules/mem/ocram/ocram_SimpleDualPort.md
+          - ocram_SimpleDualPort_Optimized: modules/mem/ocram/ocram_SimpleDualPort_Optimized.md
+          - ocram_SimpleDualPort_WriteFirst: modules/mem/ocram/ocram_SimpleDualPort_WriteFirst.md
+          - ocram_SinglePort: modules/mem/ocram/ocram_SinglePort.md
+          - ocram_TrueDualPort: modules/mem/ocram/ocram_TrueDualPort.md
+          - ocram_TrueDualPort_Simulation: modules/mem/ocram/ocram_TrueDualPort_Simulation.md
+          - ocram_TrueDualPort_WriteFirst: modules/mem/ocram/ocram_TrueDualPort_WriteFirst.md
+      - Dstruct:
+          - modules/dstruct/index.md
+          - dstruct_OutOfOrderBuffer: modules/dstruct/dstruct_OutOfOrderBuffer.md
+  - Reference:
+      - Module template: MODULE_TEMPLATE.md
+      - Maintainer log: log.md
+
 # Out-of-docs/ links are rewritten to GitHub blob/tree URLs by tools/mkdocs_hooks.py.
 validation:
   nav:
-    omitted_files: info
+    omitted_files: warn
   links:
     not_found: warn
     unrecognized_links: info
