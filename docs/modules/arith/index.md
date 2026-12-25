@@ -24,4 +24,4 @@ Portable arith entities under `src/arith/` (no `xilinx/` tree).
 | `arith_SquareRoot` | `src/arith/arith_SquareRoot.sv` | [arith_SquareRoot.md](arith_SquareRoot.md) |
 
 - [Modules catalog](../index.md)
-- [Verification playbook](../playbooks/verification.md)
+- [Verification playbook](../../playbooks/verification.md)

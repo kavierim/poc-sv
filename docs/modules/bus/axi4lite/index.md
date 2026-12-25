@@ -15,4 +15,4 @@ AXI4-Lite entities under `src/bus/axi4lite/`.
 Not translated: `axi4lite_UART`, `axi4lite_GitVersionRegister`, `axi4lite_HighResolutionClock`, OSVVM pkgs.
 
 - [Modules catalog](../../index.md)
-- [Verification playbook](../../playbooks/verification.md)
+- [Verification playbook](../../../playbooks/verification.md)

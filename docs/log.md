@@ -2,6 +2,10 @@
 
 Internal chronology for maintainers. New readers should use the [README](../README.md) and [docs/index.md](index.md) instead.
 
+## 2026-12-25
+
+- Docs & GitHub Pages audit: added `tools/mkdocs_hooks.py` (rewrites out-of-`docs/` links to GitHub `blob`/`tree` URLs at MkDocs build time while keeping local relative links intact), fixed 8 broken `verification.md` links in domain `index.md` pages, updated `docs/modules/index.md`, `docs/MODULE_TEMPLATE.md`, `docs/playbooks/getting-started.md`, and `docs/playbooks/verification.md` to upstream `v3.1.1` (`d9558140`) and live SymbiYosys formal status, and cross-linked `formal.md`, `ppa.md`, and `examples/cocotb/` from `docs/playbooks/verification.md`.
+
 ## 2026-12-24
 
 - Added SymbiYosys (`sby` + `smtbmc yices`) formal proofs (`fv/sync/sync_Reset.sby`, `fv/fifo/fifo_Stage.sby`, `fv/bus/bus_Arbiter.sby`, **3/3 PASS** k-induction `prove` + `cover`), runner `tools/run_formal.sh`, CI `.github/workflows/formal.yml`, and playbook `docs/playbooks/formal.md`.

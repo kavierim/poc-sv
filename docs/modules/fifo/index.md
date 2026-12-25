@@ -13,4 +13,4 @@ FIFO primitives under `src/fifo/`. Package `fifo.sv` has no separate REQ page.
 | `fifo_ic_assembly` | `src/fifo/fifo_ic_assembly.sv` | [fifo_ic_assembly.md](fifo_ic_assembly.md) |
 
 - [Modules catalog](../index.md)
-- [Verification playbook](../playbooks/verification.md)
+- [Verification playbook](../../playbooks/verification.md)

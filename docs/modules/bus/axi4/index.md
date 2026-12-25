@@ -16,4 +16,4 @@ AXI4 full entities under `src/bus/axi4/`. Packages `poc_axi4*.sv` are type libra
 Not translated: OSVVM packages.
 
 - [Modules catalog](../../index.md)
-- [Verification playbook](../../playbooks/verification.md)
+- [Verification playbook](../../../playbooks/verification.md)

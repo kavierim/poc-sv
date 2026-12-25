@@ -16,4 +16,4 @@ AXI4-Stream entities under `src/bus/axi4stream/`.
 | `axi4stream_Termination_Transmitter` | `src/bus/axi4stream/axi4stream_Termination_Transmitter.sv` | [axi4stream_Termination_Transmitter.md](axi4stream_Termination_Transmitter.md) |
 
 - [Modules catalog](../../index.md)
-- [Verification playbook](../../playbooks/verification.md)
+- [Verification playbook](../../../playbooks/verification.md)

@@ -1,7 +1,7 @@
 # Modules
 
 Each translated entity has a page with **Purpose**, **Behaviour**, and **Requirements** (`REQ-<module>-NNN`).
-Open a domain index, then the module you need. Upstream pin: PoC v3.0.0 (`b9040273`).
+Open a domain index, then the module you need. Upstream pin: PoC **v3.1.1** (`d9558140`).
 
 | Domain | Index |
 | --- | --- |

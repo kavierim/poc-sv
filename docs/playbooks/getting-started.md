@@ -1,6 +1,6 @@
 # Getting started
 
-Unofficial SystemVerilog port of [VHDL/PoC](https://github.com/VHDL/PoC) **v3.0.0** (`b9040273`), simulated with **Verilator 5** only.
+Unofficial SystemVerilog port of [VHDL/PoC](https://github.com/VHDL/PoC) **v3.1.1** (`d9558140`), simulated with **Verilator 5** only.
 
 ## Prerequisites
 

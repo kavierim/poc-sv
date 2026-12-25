@@ -1,6 +1,6 @@
 # Verification playbook
 
-Self-checking Verilator testbenches under `sim/**/*_tb.sv`. Upstream: PoC VHDL v3.0.0. This port uses lightweight procedural `$fatal` checks (not OSVVM).
+Self-checking Verilator testbenches under `sim/**/*_tb.sv`. Upstream: PoC VHDL **v3.1.1** (`d9558140`). This port uses lightweight procedural `$fatal` checks (not OSVVM).
 
 Per-module requirements and honest coverage notes: [`docs/modules/`](../modules/index.md) (`REQ-*` → **Verified by:**).
 
@@ -54,5 +54,11 @@ CDC clock ratios: Verilator is event-driven (no real metastability). Unequal per
 | --- | --- |
 | Remaining arith / sync / fifo / ocram variants | Representative TBs above |
 | AXI4-Lite UART / GitVersion / HRC; `bus/stream`; `bus/drp` | Not translated |
-| Formal `fv/` | Scaffold only — no formal runner |
+| Formal `fv/` | SymbiYosys proofs (`sync_Reset`, `fifo_Stage`, `bus_Arbiter`) run via `tools/run_formal.sh` and CI — see [`formal.md`](formal.md) |
 | Full-library `verilator --lint-only -f verilator/poc.f` | Known Verilator ICE on `fifo_ic_got` (`CONVENTIONS.md`); dedicated TB passes |
+
+## Related
+
+- [`formal.md`](formal.md) — SymbiYosys (`sby`) k-induction + cover proofs
+- [`ppa.md`](ppa.md) — Lattice ECP5 OOC PPA benchmarks
+- [`examples/cocotb/test_fifo_stage.py`](../../examples/cocotb/test_fifo_stage.py) — minimal `cocotb` 2.x + Verilator example

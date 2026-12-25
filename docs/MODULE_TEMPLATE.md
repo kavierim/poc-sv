@@ -13,8 +13,8 @@ resource: src/<domain>/<module>.sv
 model: sysml://PoC::<Domain>::<module>   # optional; URI of the part def
 provenance:
   upstream_path: github.com/VHDL/PoC
-  pinned_tag: v3.0.0
-  pinned_commit: b9040273
+  pinned_tag: v3.1.1
+  pinned_commit: d9558140
 ---
 ```
 

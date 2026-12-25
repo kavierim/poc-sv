@@ -12,4 +12,4 @@ Generic sync entities under `src/sync/` (no vendor Xilinx/Altera branches).
 | `sync_Command` | `src/sync/sync_Command.sv` | [sync_Command.md](sync_Command.md) |
 
 - [Modules catalog](../index.md)
-- [Verification playbook](../playbooks/verification.md)
+- [Verification playbook](../../playbooks/verification.md)

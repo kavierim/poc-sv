@@ -14,4 +14,4 @@ Generic ocram entities under `src/mem/ocram/` (no Altera-only tree).
 | `ocram_EnhancedSimpleDualPort` | `src/mem/ocram/ocram_EnhancedSimpleDualPort.sv` | [ocram_EnhancedSimpleDualPort.md](ocram_EnhancedSimpleDualPort.md) |
 
 - [Modules catalog](../../index.md)
-- [Verification playbook](../../playbooks/verification.md)
+- [Verification playbook](../../../playbooks/verification.md)
