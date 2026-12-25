@@ -12,3 +12,5 @@ __pycache__/
 .venv/
 .pytest_cache/
 .verilator_cache/
+sim_build/
+results.xml

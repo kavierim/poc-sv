@@ -26,6 +26,7 @@ DEFAULT_MODULES = [
     ("bus_Arbiter", "RR, PORTS=4", ["-G", "PORTS=4"]),
     ("fifo_Stage", "STAGES=1, 8b", []),
     ("fifo_cc_got", "defaults (8b)", []),
+    ("fifo_cc_got", "1024x32b (BRAM)", ["-G", "MIN_DEPTH=1024", "-G", "DATA_BITS=32"]),
     ("axi4stream_FIFO", "defaults (32b)", []),
     ("axi4stream_Mux", "PORTS=2, 32b", []),
     ("axi4lite_Register", "defaults (32b)", []),

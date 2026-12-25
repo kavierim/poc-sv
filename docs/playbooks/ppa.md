@@ -23,6 +23,7 @@ Pass `--no-pnr` for synthesis-only counts or `--freq <MHz>` to change the target
 | `bus_Arbiter` | RR, PORTS=4 | 37 | 4 | 0 | 220.0 | 262.7 |
 | `fifo_Stage` | STAGES=1, 8b | 11 | 18 | 0 | 454.3 | 308.6 |
 | `fifo_cc_got` | defaults (8b) | 25 | 14 | 0 | 286.6 | 279.5 |
+| `fifo_cc_got` | 1024x32b (BRAM) | 22 | 22 | 2 | 133.2 | — |
 | `axi4stream_FIFO` | defaults (32b) | 62 | 21 | 0 | 213.4 | 187.4 |
 | `axi4stream_Mux` | PORTS=2, 32b | 63 | 3 | 0 | 298.5 | 300.3 |
 | `axi4lite_Register` | defaults (32b) | 81 | 134 | 0 | 150.8 | 67.0 |

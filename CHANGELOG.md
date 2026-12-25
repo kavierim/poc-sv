@@ -8,6 +8,20 @@ Ancillary repository file (not Covered Source). RTL is under Apache-2.0; see NOT
 
 Release notes for [poc-sv](https://github.com/kavierim/poc-sv). Version numbers track this port, not upstream VHDL/PoC.
 
+## [0.2.1] - 2026-12-25
+
+Verification, PPA, and example polish on top of `v0.2.0`.
+
+### Added
+
+- SymbiYosys (`sby` + `smtbmc yices`) formal proofs (`fv/sync/sync_Reset.sby`, `fv/fifo/fifo_Stage.sby`, `fv/bus/bus_Arbiter.sby`, **3/3 PASS** k-induction `prove` + `cover`), runner `tools/run_formal.sh`, and CI `.github/workflows/formal.yml`.
+- Lattice ECP5 OOC PPA benchmark `tools/ppa_report.py` (`LFE5U-85F-6BG756C`, registered harness, including `1024×32b` `fifo_cc_got` **2 × `DP16KD`** BRAM row at `133.2 MHz`).
+- Minimal `cocotb` 2.x example under `examples/cocotb/` (`test_fifo_stage.py`, Verilator backend).
+
+### Changed
+
+- Bumped package version to `0.2.1` in `Bender.yml` and `poc.core`.
+
 ## [0.2.0] - 2026-12-24
 
 Sync with upstream [VHDL/PoC](https://github.com/VHDL/PoC) tag **v3.1.1** (`d9558140`, including `v3.1.0`).

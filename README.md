@@ -98,6 +98,16 @@ source "$HOME/oss-cad-suite/environment"
 python3 tools/synth_asic.py
 ```
 
+### cocotb example (Python / Verilator)
+
+A minimal cocotb 2.x example lives under [`examples/cocotb/`](examples/cocotb/):
+
+```sh
+source "$HOME/oss-cad-suite/environment"
+cd examples/cocotb
+make
+```
+
 Optional behavioral model tests:
 
 ```sh
@@ -115,6 +125,7 @@ Out-of-context (OOC) synthesis and timing-driven place-and-route via Yosys 0.69 
 | `bus_Arbiter` | RR, PORTS=4 | 37 | 4 | 0 | 220.0 |
 | `fifo_Stage` | STAGES=1, 8b | 11 | 18 | 0 | 454.3 |
 | `fifo_cc_got` | defaults (8b) | 25 | 14 | 0 | 286.6 |
+| `fifo_cc_got` | 1024x32b (BRAM) | 22 | 22 | 2 | 133.2 |
 | `axi4stream_FIFO` | defaults (32b) | 62 | 21 | 0 | 213.4 |
 | `axi4stream_Mux` | PORTS=2, 32b | 63 | 3 | 0 | 298.5 |
 | `axi4lite_Register` | defaults (32b) | 81 | 134 | 0 | 150.8 |
