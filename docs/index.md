@@ -1,12 +1,14 @@
 # PoC_sv documentation
 
-Unofficial SystemVerilog port of [VHDL/PoC](https://github.com/VHDL/PoC) **v3.0.0** (`b9040273`). Start with the [README](../README.md) for a short overview, then:
+Unofficial SystemVerilog port of [VHDL/PoC](https://github.com/VHDL/PoC) **v3.1.1** (`d9558140`). Start with the [README](../README.md) for a short overview, then:
 
 1. [Getting started](playbooks/getting-started.md) — install Verilator and run the suite
 2. [Verification](playbooks/verification.md) — what the 28 testbenches cover
 3. [ASIC synth](playbooks/asic-synth.md) — Yosys `read_slang` + generic `synth` smoke
-4. [SysML](playbooks/sysml.md) / [behavioral models](playbooks/model.md) — structural model and Python `model/`
-5. [Modules](modules/index.md) — Purpose, Behaviour, and `REQ-*` per entity
+4. [ECP5 PPA benchmarks](playbooks/ppa.md) / [formal verification](playbooks/formal.md) — `nextpnr-ecp5` core Fmax and SymbiYosys (`sby`) proofs
+5. [SysML](playbooks/sysml.md) / [behavioral models](playbooks/model.md) — structural model and Python `model/`
+6. [Modules](modules/index.md) — Purpose, Behaviour, and `REQ-*` per entity
+7. [LLM index (`llms.txt`)](llms.txt) — compact site summary
 
 ## Modules by domain
 
@@ -27,7 +29,7 @@ Unofficial SystemVerilog port of [VHDL/PoC](https://github.com/VHDL/PoC) **v3.0.
 One place for gaps that apply repo-wide (details also under verification and each module’s `Verified by:`):
 
 - Not translated: AXI4-Lite UART / GitVersion / HighResolutionClock; `bus/stream`; `bus/drp`.
-- Formal `fv/`: no runner in this repository.
+- Formal `fv/`: SymbiYosys proofs (`sync_Reset`, `fifo_Stage`, `bus_Arbiter`) run via `tools/run_formal.sh` and CI.
 - Verilator ICE possible on full-library lint of `fifo_ic_got`; dedicated TB is fine — see [`CONVENTIONS.md`](../CONVENTIONS.md).
 
 ## Reference

@@ -1,0 +1,56 @@
+# SPDX-FileCopyrightText: 2026 Kari Vierimaa, Kempele, Finland
+#
+# Ancillary repository file (not Covered Source). RTL is under Apache-2.0; see NOTICE.
+
+site_name: poc-sv
+site_url: https://kavierim.github.io/poc-sv/
+site_description: >-
+  Unofficial SystemVerilog port of VHDL/PoC v3.1.1: AXI4, AXI4-Lite, and AXI4-Stream
+  RTL, Verilator 5 regression, Yosys ASIC smoke, SymbiYosys formal proofs,
+  Lattice ECP5 PPA benchmarks, cocotb example, and SysML v2 models.
+repo_url: https://github.com/kavierim/poc-sv
+repo_name: kavierim/poc-sv
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: blue
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: blue
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+validation:
+  nav:
+    omitted_files: info
+  links:
+    not_found: info
+    unrecognized_links: info

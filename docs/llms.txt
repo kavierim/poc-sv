@@ -1,0 +1,22 @@
+# poc-sv
+
+> Unofficial SystemVerilog RTL port of [VHDL/PoC](https://github.com/VHDL/PoC) ("Pile of Cores") tag `v3.1.1` (commit `d9558140`, release `v0.2.1`, Apache-2.0). Provides AXI4, AXI4-Lite, AXI4-Stream, FIFO, synchronizer, OCRAM, and arithmetic blocks for free EDA flows: Verilator 5, Yosys `read_slang`, SymbiYosys (`sby`), `nextpnr-ecp5`, and `cocotb`.
+
+## Key facts
+- Repository: https://github.com/kavierim/poc-sv
+- Docs site: https://kavierim.github.io/poc-sv/
+- Latest release: https://github.com/kavierim/poc-sv/releases/tag/v0.2.1
+- Manifests: `poc.f` / `poc_packaging.f` (81 RTL files), `Bender.yml` (`0.2.1`), `poc.core` (`kavierim:poc:sv:0.2.1`)
+- Verification: Verilator 5 (28/28 testbenches), Yosys ASIC smoke (65 pass / 1 expected skip `arith_TRNG`), SymbiYosys formal (`prove` + `cover`, 3/3), Python models (`model/`, 15 pytest), `cocotb` 2.x example (`examples/cocotb/`)
+- ECP5 OOC PPA highlights (`LFE5U-85F-6BG756C`): `sync_Reset` 629.3 MHz, `fifo_Stage` 454.3 MHz, `axi4stream_Mux` 298.5 MHz, `axi4stream_FIFO` 213.4 MHz, `axi4lite_Register` 150.8 MHz, `axi4_DeMux` 132.1 MHz, `fifo_cc_got` 1024x32b (22 LUT4, 22 FF, 2 DP16KD, 133.2 MHz)
+
+## Documentation
+- [Documentation home](https://kavierim.github.io/poc-sv/)
+- [Modules by domain](https://kavierim.github.io/poc-sv/modules/)
+- [Getting started](https://kavierim.github.io/poc-sv/playbooks/getting-started/)
+- [Verification matrix](https://kavierim.github.io/poc-sv/playbooks/verification/)
+- [ASIC synthesis smoke](https://kavierim.github.io/poc-sv/playbooks/asic-synth/)
+- [ECP5 PPA benchmarks](https://kavierim.github.io/poc-sv/playbooks/ppa/)
+- [Formal verification (SymbiYosys)](https://kavierim.github.io/poc-sv/playbooks/formal/)
+- [Behavioral models](https://kavierim.github.io/poc-sv/playbooks/model/)
+- [SysML v2 workflow](https://kavierim.github.io/poc-sv/playbooks/sysml/)

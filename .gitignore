@@ -14,3 +14,4 @@ __pycache__/
 .verilator_cache/
 sim_build/
 results.xml
+site/

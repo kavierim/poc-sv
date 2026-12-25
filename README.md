@@ -186,6 +186,8 @@ Wire RTL via the file lists in `poc.f`, `Bender.yml`, or `poc.core`. Module port
 
 ## Documentation
 
+Published site: **[kavierim.github.io/poc-sv](https://kavierim.github.io/poc-sv/)** (built from [`docs/`](docs/index.md); [`llms.txt`](https://kavierim.github.io/poc-sv/llms.txt)).
+
 | | |
 | --- | --- |
 | Start here | [`docs/index.md`](docs/index.md) |
